@@ -1,0 +1,457 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>ÉTERNEL | Contemporary Fashion</title>
+<meta name="description" content="ÉTERNEL. Moda contemporánea, identidad y estilo. Descubre nuestra colección.">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
+
+:root {
+  --black: #111111;
+  --white: #ffffff;
+  --gray: #888888;
+  --light: #f5f5f2;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--black);
+  background: var(--white);
+}
+
+a { color: inherit; text-decoration: none; }
+
+header {
+  height: 76px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  border-bottom: 1px solid #eeeeee;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  letter-spacing: 5px;
+}
+
+nav { display: flex; gap: 30px; }
+
+nav a {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.cart-button {
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.hero {
+  min-height: 570px;
+  background: #171717;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.hero-content { max-width: 700px; }
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: #bbbbbb;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: clamp(55px, 10vw, 105px);
+  letter-spacing: 9px;
+}
+
+.hero p {
+  font-size: 12px;
+  letter-spacing: 4px;
+  margin: 20px 0 35px;
+  color: #cccccc;
+}
+
+.primary-button {
+  display: inline-block;
+  padding: 16px 34px;
+  background: white;
+  color: black;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: .25s;
+}
+
+.primary-button:hover {
+  background: #d8d4cb;
+}
+
+.intro {
+  padding: 85px 20px;
+  text-align: center;
+}
+
+.intro h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: 35px;
+  margin-bottom: 16px;
+}
+
+.intro p {
+  max-width: 480px;
+  margin: auto;
+  font-size: 13px;
+  color: #777;
+  line-height: 1.9;
+}
+
+.catalog {
+  background: var(--light);
+  padding: 75px 7%;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading span {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #888;
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 37px;
+  font-weight: 400;
+  margin-top: 12px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 1150px;
+  margin: auto;
+}
+
+.product { background: white; }
+
+.product-photo {
+  height: 330px;
+  background: #e6e4df;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888;
+  font-size: 10px;
+  letter-spacing: 2px;
+  overflow: hidden;
+}
+
+.product-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.product-info { padding: 20px; }
+
+.product-info h3 {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.product-info p {
+  font-size: 12px;
+  color: #777;
+  margin-top: 9px;
+}
+
+.product-info button {
+  margin-top: 17px;
+  background: black;
+  color: white;
+  border: none;
+  width: 100%;
+  padding: 13px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.cart-section {
+  padding: 75px 7%;
+  max-width: 850px;
+  margin: auto;
+}
+
+.cart-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: 34px;
+  margin-bottom: 25px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 17px 0;
+  border-bottom: 1px solid #ddd;
+  font-size: 13px;
+}
+
+.cart-item button {
+  background: none;
+  border: 0;
+  color: #888;
+  cursor: pointer;
+}
+
+.cart-total {
+  text-align: right;
+  font-weight: 600;
+  margin: 25px 0;
+}
+
+.checkout {
+  display: block;
+  width: 100%;
+  padding: 17px;
+  background: black;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+footer {
+  background: #111;
+  color: white;
+  padding: 55px 20px;
+  text-align: center;
+}
+
+footer .logo { font-size: 25px; }
+
+footer p {
+  color: #aaa;
+  font-size: 11px;
+  margin-top: 17px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 700px) {
+  header { height: 65px; padding: 0 5%; }
+  .logo { font-size: 21px; letter-spacing: 3px; }
+  nav { gap: 13px; }
+  nav a { font-size: 9px; letter-spacing: .5px; }
+  .cart-button { font-size: 10px; }
+  .hero { min-height: 490px; }
+  .hero h1 { letter-spacing: 5px; }
+  .products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .product-photo { height: 220px; }
+  .product-info { padding: 13px; }
+  .product-info h3 { font-size: 11px; }
+  .catalog { padding: 60px 4%; }
+}
+
+@media (max-width: 380px) {
+  nav { gap: 8px; }
+  nav a { font-size: 8px; }
+  .product-photo { height: 180px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="#" class="logo">ÉTERNEL</a>
+
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#catalogo">Colección</a>
+    <a href="#carrito">Carrito</a>
+  </nav>
+
+  <button class="cart-button" onclick="location.href='#carrito'">
+    BOLSA (<span id="cart-count">0</span>)
+  </button>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <div class="eyebrow">CONTEMPORARY FASHION</div>
+    <h1>ÉTERNEL</h1>
+    <p>STYLE THAT NEVER FADES.</p>
+    <a href="#catalogo" class="primary-button">Descubrir colección</a>
+  </div>
+</section>
+
+<section class="intro">
+  <h2>Más que vestir.</h2>
+  <p>
+    Una expresión de identidad, carácter y estilo.
+    Descubre una forma diferente de vestir.
+    Diseñado para quienes construyen su propia esencia.
+  </p>
+</section>
+
+<section class="catalog" id="catalogo">
+  <div class="section-heading">
+    <span>SELECCIÓN ÉTERNEL</span>
+    <h2>Nuestra colección</h2>
+  </div>
+
+  <div class="products" id="products"></div>
+</section>
+
+<section class="cart-section" id="carrito">
+  <h2>Tu bolsa</h2>
+  <div id="cart-items">
+    <p style="color:#888;font-size:13px">Tu bolsa está vacía.</p>
+  </div>
+  <div class="cart-total" id="cart-total">Total: $0</div>
+  <button class="checkout" onclick="checkout()">
+    FINALIZAR PEDIDO POR WHATSAPP
+  </button>
+</section>
+
+<footer>
+  <div class="logo">ÉTERNEL</div>
+  <p>STYLE THAT NEVER FADES.</p>
+  <p>© 2026 ÉTERNEL. TODOS LOS DERECHOS RESERVADOS.</p>
+</footer>
+
+<script>
+const WHATSAPP = ""; // Aquí pondremos tu número con indicativo 57.
+
+const products = [
+  { id: 1, name: "Prenda 01", price: 150000, sizes: ["S","M","L","XL"], image: "" },
+  { id: 2, name: "Prenda 02", price: 150000, sizes: ["S","M","L","XL"], image: "" },
+  { id: 3, name: "Prenda 03", price: 150000, sizes: ["S","M","L","XL"], image: "" }
+];
+
+let cart = [];
+
+const money = value => "$" + value.toLocaleString("es-CO");
+
+function renderProducts() {
+  document.getElementById("products").innerHTML = products.map(p => `
+    <article class="product">
+      <div class="product-photo">
+        ${p.image
+          ? `<img src="${p.image}" alt="${p.name}">`
+          : "FOTOGRAFÍA DEL PRODUCTO"}
+      </div>
+      <div class="product-info">
+        <h3>${p.name}</h3>
+        <p>${money(p.price)}</p>
+        <button onclick="addToCart(${p.id})">AÑADIR A LA BOLSA</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  const size = prompt("Escribe la talla: " + product.sizes.join(", "));
+  if (!size) return;
+  if (!product.sizes.includes(size.toUpperCase())) {
+    alert("Selecciona una talla disponible.");
+    return;
+  }
+  cart.push({...product, size: size.toUpperCase()});
+  renderCart();
+  alert("Producto añadido a tu bolsa.");
+}
+
+function removeItem(index) {
+  cart.splice(index, 1);
+  renderCart();
+}
+
+function renderCart() {
+  document.getElementById("cart-count").textContent = cart.length;
+  document.getElementById("cart-items").innerHTML = cart.length
+    ? cart.map((p,i) => `
+      <div class="cart-item">
+        <span>${p.name} · Talla ${p.size}</span>
+        <span>${money(p.price)}
+          <button onclick="removeItem(${i})">Eliminar</button>
+        </span>
+      </div>
+    `).join("")
+    : '<p style="color:#888;font-size:13px">Tu bolsa está vacía.</p>';
+
+  const total = cart.reduce((sum,p) => sum + p.price, 0);
+  document.getElementById("cart-total").textContent = "Total: " + money(total);
+}
+
+function checkout() {
+  if (!cart.length) {
+    alert("Primero añade un producto a tu bolsa.");
+    return;
+  }
+
+  if (!WHATSAPP) {
+    alert("La tienda todavía no tiene configurado su WhatsApp.");
+    return;
+  }
+
+  const total = cart.reduce((sum,p) => sum + p.price, 0);
+  let message = "Hola, quiero realizar un pedido en ÉTERNEL:%0A";
+
+  cart.forEach(p => {
+    message += "%0A- " + p.name + " | Talla " + p.size + " | " + money(p.price);
+  });
+
+  message += "%0A%0ATotal: " + money(total);
+
+  window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(
+    decodeURIComponent(message.replace(/%0A/g, "\n"))
+  ), "_blank");
+}
+
+renderProducts();
+renderCart();
+</script>
+
+</body>
+</html>
